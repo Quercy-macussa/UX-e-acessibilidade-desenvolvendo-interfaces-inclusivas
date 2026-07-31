@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança Digital Simples - Guia para a Terceira Idade</title>
+  <style>
+    /* VARIÁVEIS DE DESIGN ACESSÍVEL */
+    :root {
+      --cor-fundo: #558cc4;
+      --fundo-cartao: #ffffff;
+      --texto-principal: #0f172a;
+      --texto-suave: #334155;
+      --cor-primaria: #1e40af;
+      --cor-primaria-hover: #1d4ed8;
+      --cor-destaque: #d97706;
+      --cor-perigo: #991b1b;
+      --fundo-perigo: #fef2f2;
+      --cor-sucesso: #166534;
+      --fundo-sucesso: #f0fdf4;
+      --cor-borda: #cbd5e1;
+      --escala-fonte: 1;
+    }
+
+    /* MODO ALTO CONTRASTE */
+    body.alto-contraste {
+      --cor-fundo: #000000;
+      --fundo-cartao: #121212;
+      --texto-principal: #ffffff;
+      --texto-suave: #e2e8f0;
+      --cor-primaria: #ffff00;
+      --cor-primaria-hover: #e6e600;
+      --cor-destaque: #ff9900;
+      --cor-perigo: #ff4d4d;
+      --fundo-perigo: #330000;
+      --cor-sucesso: #33ff33;
+      --fundo-sucesso: #003300;
+      --cor-borda: #ffffff;
+    }
+
+    body.alto-contraste .botao-primario {
+      color: #000000;
+      font-weight: bold;
+    }
+
+    /* RESETS E ESTILOS BASE */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(18px * var(--escala-fonte));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--cor-fundo);
+      color: var(--texto-principal);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* BARRA DE ACESSIBILIDADE FIXA */
+    .barra-acessibilidade {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    }
+
+    .controles-acessibilidade {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .botao-acesso {
+      background-color: #334155;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 8px 16px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 48px;
+      min-width: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .botao-acesso:hover, .botao-acesso:focus {
+      background-color: #475569;
+      outline: 3px solid #f59e0b;
+    }
+
+    /* CABEÇALHO PRINCIPAL */
+    header {
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 5px solid var(--cor-destaque);
+    }
+
+    body.alto-contraste header {
+      color: #ffff00;
+      background-color: #000000;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* NAVEGAÇÃO RÁPIDA DE SEÇÕES */
+    .navegacao-secoes {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 25px auto 10px auto;
+      max-width: 900px;
+      padding: 0 20px;
+    }
+
+    .botao-navegacao {
+      background-color: var(--fundo-cartao);
+      color: var(--cor-primaria);
+      border: 2px solid var(--cor-primaria);
+      padding: 10px 18px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .botao-navegacao:hover, .botao-navegacao:focus {
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+    }
+
+    body.alto-contraste .botao-navegacao {
+      color: #ffff00;
+      border-color: #ffff00;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+
+    /* SEÇÕES E CARTÕES */
+    section {
+      margin-bottom: 45px;
+    }
+
+    .titulo-secao {
+      font-size: 1.8rem;
+      color: var(--cor-primaria);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3px solid var(--cor-borda);
+      padding-bottom: 8px;
+    }
+
+    body.alto-contraste .titulo-secao {
+      color: #ffff00;
+    }
+
+    .cartao {
+      background-color: var(--fundo-cartao);
+      border: 2px solid var(--cor-borda);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .cartao h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--texto-principal);
+    }
+
+    /* BOTÕES GERAIS */
+    .botao {
+      display: inline-block;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      min-height: 50px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .botao-primario {
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+    }
+
+    .botao-primario:hover, .botao-primario:focus {
+      background-color: var(--cor-primaria-hover);
+      outline: 3px solid var(--cor-destaque);
+    }
+
+    .botao-voz {
+      background-color: #059669;
+      color: #ffffff;
+      margin-bottom: 15px;
+    }
+
+    .botao-voz:hover {
+      background-color: #047857;
+    }
+
+    /* GLOSSÁRIO */
+    .grade-glossario {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .item-glossario {
+      background-color: var(--fundo-cartao);
+      border: 2px solid var(--cor-borda);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .termo-glossario {
+      font-weight: bold;
+      color: var(--cor-primaria);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    body.alto-contraste .termo-glossario {
+      color: #ffff00;
+    }
+
+    /* DICAS POR CATEGORIA */
+    .grade-categorias {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 500px) {
+      .grade-categorias {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lista-dicas {
+      list-style: none;
+    }
+
+    .item-dica {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+      background-color: var(--fundo-cartao);
+      border: 2px solid var(--cor-borda);
+      padding: 18px;
+      border-radius: 12px;
+    }
+
+    .icone-dica {
+      font-size: 2rem;
+      line-height: 1;
+      background-color: rgba(30, 64, 175, 0.1);
+      padding: 10px;
+      border-radius: 50%;
+    }
+
+    /* SIMULADOR DE GOLPES */
+    .caixa-questionario {
+      background-color: var(--fundo-cartao);
+      border: 3px solid var(--cor-borda);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .simulacao-mensagem {
+      background-color: #f1f5f9;
+      border-left: 6px solid var(--cor-destaque);
+      padding: 16px;
+      border-radius: 6px;
+      margin: 15px 0;
+      font-family: monospace;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+
+    .botoes-questionario {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .botao-perigo {
+      background-color: var(--cor-perigo);
+      color: #ffffff;
+    }
+
+    .botao-sucesso {
+      background-color: var(--cor-sucesso);
+      color: #ffffff;
+    }
+
+    .caixa-retorno {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 8px;
+      display: none;
+      font-weight: bold;
+    }
+
+    .caixa-retorno.exibir {
+      display: block;
+    }
+
+    .retorno-perigo {
+      background-color: var(--fundo-perigo);
+      color: var(--cor-perigo);
+      border: 2px solid var(--cor-perigo);
+    }
+
+    .retorno-sucesso {
+      background-color: var(--fundo-sucesso);
+      color: var(--cor-sucesso);
+      border: 2px solid var(--cor-sucesso);
+    }
+
+    /* PASSO A PASSO */
+    .lista-passos {
+      list-style: none;
+      counter-reset: contador-passos;
+    }
+
+    .lista-passos li {
+      counter-increment: contador-passos;
+      position: relative;
+      padding-left: 60px;
+      margin-bottom: 20px;
+    }
+
+    .lista-passos li::before {
+      content: counter(contador-passos);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 42px;
+      height: 42px;
+      background-color: var(--cor-primaria);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    body.alto-contraste .lista-passos li::before {
+      background-color: #ffff00;
+      color: #000000;
+    }
+
+    /* EMERGÊNCIA E CONTATOS */
+    .grade-contatos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .cartao-contato {
+      text-align: center;
+      background-color: var(--fundo-cartao);
+      border: 2px solid var(--cor-borda);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .cartao-contato .numero {
+      font-size: 2rem;
+      font-weight: bold;
+      color: var(--cor-primaria);
+      margin: 10px 0;
+      display: block;
+    }
+
+    /* RODAPÉ */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background-color: #0f172a;
+      color: #ffffff;
+      margin-top: 40px;
+    }
+
+    /* RESPONSIVIDADE */
+    @media (max-width: 600px) {
+      .barra-acessibilidade {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .controles-acessibilidade {
+        justify-content: space-between;
+      }
+      .botoes-questionario {
+        flex-direction: column;
+      }
+      .botao {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE ACESSIBILIDADE FIXA -->
+  <div class="barra-acessibilidade" role="region" aria-label="Ferramentas de Acessibilidade">
+    <span><strong>Acessibilidade:</strong></span>
+    <div class="controles-acessibilidade">
+      <button class="botao-acesso" onclick="alterarTamanhoFonte(0.1)" title="Aumentar o tamanho do texto" aria-label="Aumentar texto">A+</button>
+      <button class="botao-acesso" onclick="alterarTamanhoFonte(-0.1)" title="Diminuir o tamanho do texto" aria-label="Diminuir texto">A-</button>
+      <button class="botao-acesso" onclick="alternarAltoContraste()" title="Alternar para alto contraste" aria-label="Alto contraste">Alto Contraste</button>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <h1>Segurança Digital Fácil</h1>
+    <p>Guia prático e acessível para navegar na internet e usar seu celular com tranquilidade.</p>
+  </header>
+
+  <!-- NAVEGAÇÃO RÁPIDA -->
+  <nav class="navegacao-secoes" aria-label="Navegação rápida por seções">
+    <a href="#dicas" class="botao-navegacao">🛡️ Dicas de Segurança</a>
+    <a href="#glossario" class="botao-navegacao">📖 Glossário</a>
+    <a href="#simulador" class="botao-navegacao">🔍 Treino Prático</a>
+    <a href="#passo-a-passo" class="botao-navegacao">📝 Se Algo Der Errado</a>
+    <a href="#emergencia" class="botao-navegacao">📞 Contatos Úteis</a>
+  </nav>
+
+  <main>
+    <!-- LEITOR DE VOZ GERAL -->
+    <div style="text-align: center; margin-bottom: 25px;">
+      <button class="botao botao-voz" onclick="lerConteudoPrincipal()">
+        🔊 Ouvir Resumo em Voz Alta
+      </button>
+    </div>
+
+    <!-- SEÇÃO 1: DICAS DE SEGURANÇA SEPARADAS POR CATEGORIA -->
+    <section id="dicas">
+      <h2 class="titulo-secao">
+        <span>🛡️</span> 1. Dicas de Segurança por Categoria
+      </h2>
+
+      <div class="grade-categorias">
+        <div class="cartao">
+          <h3>💬 No WhatsApp e Mensagens</h3>
+          <ul class="lista-dicas">
+            <li class="item-dica">
+              <span class="icone-dica" aria-hidden="true">📱</span>
+              <div>
+                <p><strong>Número Novo:</strong> Se alguém disser que mudou de número e pedir dinheiro, ligue no número antigo para confirmar.</p>
+              </div>
+            </li>
+            <li class="item-dica">
+              <span class="icone-dica" aria-hidden="true">🔒</span>
+              <div>
+                <p><strong>Código por SMS:</strong> Nunca passe para ninguém o código de 6 dígitos que chega por SMS no seu celular.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="cartao">
+          <h3>🏦 No Banco e no PIX</h3>
+          <ul class="lista-dicas">
+            <li class="item-dica">
+              <span class="icone-dica" aria-hidden="true">💳</span>
+              <div>
+                <p><strong>Senhas e Cartões:</strong> O banco nunca pede sua senha por telefone nem manda ninguém buscar seu cartão em casa.</p>
+              </div>
+            </li>
+            <li class="item-dica">
+              <span class="icone-dica" aria-hidden="true">💸</span>
+              <div>
+                <p><strong>Conferir Nome:</strong> Antes de confirmar um PIX, leia com atenção o nome da pessoa que vai receber o dinheiro.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: GLOSSÁRIO DIGITAL -->
+    <section id="glossario">
+      <h2 class="titulo-secao">
+        <span>📖</span> 2. Glossário: Palavras do Mundo Digital
+      </h2>
+      <p style="margin-bottom: 15px;">Entenda o significado dos termos mais usados no celular:</p>
+
+      <div class="grade-glossario">
+        <div class="item-glossario">
+          <span class="termo-glossario">Link</span>
+          <p>É o endereço de um site. Geralmente é um texto azul e sublinhado onde você clica para abrir uma página.</p>
+        </div>
+        <div class="item-glossario">
+          <span class="termo-glossario">PIX</span>
+          <p>Forma rápida e gratuita de transferir dinheiro pelo celular usando o aplicativo do seu banco.</p>
+        </div>
+        <div class="item-glossario">
+          <span class="termo-glossario">Golpe do Link Falso</span>
+          <p>Mensagens enganosas que fingem ser de lojas ou bancos para tentar roubar senhas e dados.</p>
+        </div>
+        <div class="item-glossario">
+          <span class="termo-glossario">Aplicativo (App)</span>
+          <p>Programa instalado no celular, como o WhatsApp, o aplicativo do banco ou redes sociais.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: SIMULADOR INTERATIVO -->
+    <section id="simulador">
+      <h2 class="titulo-secao">
+        <span>🔍</span> 3. Treino Prático: É Golpe ou Verdade?
+      </h2>
+
+      <div class="cartao caixa-questionario">
+        <h3>Exemplo 1: Mensagem no WhatsApp</h3>
+        <p>Você recebe a seguinte mensagem de um número desconhecido:</p>
+
+        <div class="simulacao-mensagem">
+          "Olá vovô/vovó! Mudei de número. Preciso pagar uma conta urgente hoje e meu aplicativo do banco travou. Pode fazer um PIX de R$ 500 para mim? Depois te devolvo."
+        </div>
+
+        <p><strong>O que você deve fazer?</strong></p>
+
+        <div class="botoes-questionario">
+          <button class="botao botao-perigo" onclick="verificarResposta('golpe')">
+            ⚠️ É GOLPE! Não enviar nada.
+          </button>
+          <button class="botao botao-sucesso" onclick="verificarResposta('fazer')">
+            ✅ Fazer o PIX rapidamente.
+          </button>
+        </div>
+
+        <div id="retorno" class="caixa-retorno" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: PASSO A PASSO SE SUSPEITAR DE UM GOLPE -->
+    <section id="passo-a-passo">
+      <h2 class="titulo-secao">
+        <span>📝</span> 4. O Que Fazer se Suspeitar de um Golpe?
+      </h2>
+
+      <div class="cartao">
+        <ol class="lista-passos">
+          <li>
+            <strong>Pare e Respire:</strong> Os golpistas usam a urgência para fazer você agir sem pensar.
+          </li>
+          <li>
+            <strong>Não Passe Dados:</strong> Jamais digite senhas ou confirme dados pessoais em ligações suspeitas.
+          </li>
+          <li>
+            <strong>Fale com Alguém de Confiança:</strong> Chame um filho, neto ou amigo próximo para ver a mensagem com você.
+          </li>
+          <li>
+            <strong>Avise o Banco Imediatamente:</strong> Se achar que fez uma transferência por engano, ligue direto para o seu banco.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: CONTATOS ÚTEIS -->
+    <section id="emergencia">
+      <h2 class="titulo-secao">
+        <span>📞</span> 5. Contatos Úteis e Emergência
+      </h2>
+
+      <div class="grade-contatos">
+        <div class="cartao-contato">
+          <h3>Polícia Militar</h3>
+          <span class="numero">190</span>
+          <p>Para casos de emergência ou ameaças.</p>
+          <a href="tel:190" class="botao botao-primario">Ligar Agora</a>
+        </div>
+
+        <div class="cartao-contato">
+          <h3>Disque Denúncia</h3>
+          <span class="numero">181</span>
+          <p>Para denunciar golpistas de forma anônima.</p>
+          <a href="tel:181" class="botao botao-primario">Ligar Agora</a>
+        </div>
+
+        <div class="cartao-contato">
+          <h3>Seu Banco</h3>
+          <p style="margin-top: 10px;">Consulte o número oficial gravado no <strong>verso do seu cartão de crédito ou débito</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Guia de Acessibilidade e Segurança Digital © 2026</p>
+    <p>Desenvolvido para apoiar a independência e proteção da terceira idade no mundo virtual.</p>
+  </footer>
+
+  <!-- SCRIPT PARA ACESSIBILIDADE E FUNCIONALIDADES -->
+  <script>
+    // Ajuste de tamanho da fonte
+    let escalaAtual = 1;
+
+    function alterarTamanhoFonte(variacao) {
+      escalaAtual += variacao;
+      if (escalaAtual < 0.8) escalaAtual = 0.8;
+      if (escalaAtual > 1.6) escalaAtual = 1.6;
+      document.documentElement.style.setProperty('--escala-fonte', escalaAtual);
+    }
+
+    // Alternar Alto Contraste
+    function alternarAltoContraste() {
+      document.body.classList.toggle('alto-contraste');
+    }
+
+    // Verificar resposta do simulador
+    function verificarResposta(opcao) {
+      const retorno = document.getElementById('retorno');
+      retorno.classList.add('exibir');
+
+      if (opcao === 'golpe') {
+        retorno.className = 'caixa-retorno exibir retorno-sucesso';
+        retorno.innerHTML = '✨ PARABÉNS! Você acertou! Esse é um golpe muito comum. Sempre ligue para a pessoa usando o número de telefone antigo que você já tem salvo no seu celular.';
+      } else {
+        retorno.className = 'caixa-retorno exibir retorno-perigo';
+        retorno.innerHTML = '⚠️ CUIDADO! Nunca envie dinheiro por mensagem sem antes falar por voz ou pessoalmente com seu parente no número de telefone antigo dele.';
+      }
+    }
+
+    // Leitor de Voz Nativo
+    function lerConteudoPrincipal() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+
+        const textoParaLer = `
+          Resumo do Guia de Segurança Digital.
+          Primeiro: No WhatsApp, se alguém disser que mudou de número e pedir dinheiro, ligue no número antigo.
+          Segundo: No banco, nunca passe suas senhas por telefone. O banco nunca pede senhas.
+          Terceiro: Se suspeitar de um golpe, pare, respire e fale com um familiar ou amigo de confiança.
+          Em emergências, ligue para o número 190 da Polícia Militar ou 181 do Disque Denúncia.
+        `;
+
+        const locucao = new SpeechSynthesisUtterance(textoParaLer);
+        locucao.lang = 'pt-BR';
+        locucao.rate = 0.9;
+        window.speechSynthesis.speak(locucao);
+      } else {
+        alert('O seu navegador não suporta a leitura em voz alta.');
+      }
+    }
+  </script>
+</body>
+</html>

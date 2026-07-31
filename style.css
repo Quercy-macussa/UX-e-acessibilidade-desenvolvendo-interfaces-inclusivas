@@ -1,0 +1,441 @@
+* VARIÁVEIS DE DESIGN ACESSÍVEL */
+:root {
+  --cor-fundo: #f8fafc;
+  --fundo-cartao: #ffffff;
+  --texto-principal: #0f172a;
+  --texto-suave: #334155;
+  --cor-primaria: #1e40af;
+  --cor-primaria-hover: #1d4ed8;
+  --cor-destaque: #d97706;
+  --cor-perigo: #991b1b;
+  --fundo-perigo: #fef2f2;
+  --cor-sucesso: #166534;
+  --fundo-sucesso: #f0fdf4;
+  --cor-borda: #cbd5e1;
+  --escala-fonte: 1;
+}
+
+/* MODO ALTO CONTRASTE */
+body.alto-contraste {
+  --cor-fundo: #000000;
+  --fundo-cartao: #121212;
+  --texto-principal: #ffffff;
+  --texto-suave: #e2e8f0;
+  --cor-primaria: #ffff00;
+  --cor-primaria-hover: #e6e600;
+  --cor-destaque: #ff9900;
+  --cor-perigo: #ff4d4d;
+  --fundo-perigo: #330000;
+  --cor-sucesso: #33ff33;
+  --fundo-sucesso: #003300;
+  --cor-borda: #ffffff;
+}
+
+body.alto-contraste .botao-primario {
+  color: #000000;
+  font-weight: bold;
+}
+
+/* RESETS E ESTILOS BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: calc(18px * var(--escala-fonte));
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--texto-principal);
+  line-height: 1.6;
+  padding-bottom: 60px;
+}
+
+/* BARRA DE ACESSIBILIDADE FIXA */
+.barra-acessibilidade {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #0f172a;
+  color: #ffffff;
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+}
+
+.controles-acessibilidade {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.botao-acesso {
+  background-color: #334155;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  padding: 8px 16px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 48px;
+  min-width: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.botao-acesso:hover, .botao-acesso:focus {
+  background-color: #475569;
+  outline: 3px solid #f59e0b;
+}
+
+/* CABEÇALHO PRINCIPAL */
+header {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  padding: 40px 20px;
+  text-align: center;
+  border-bottom: 5px solid var(--cor-destaque);
+}
+
+body.alto-contraste header {
+  color: #ffff00;
+  background-color: #000000;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+header p {
+  font-size: 1.2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* NAVEGAÇÃO RÁPIDA DE SEÇÕES */
+.navegacao-secoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px auto 10px auto;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+.botao-navegacao {
+  background-color: var(--fundo-cartao);
+  color: var(--cor-primaria);
+  border: 2px solid var(--cor-primaria);
+  padding: 10px 18px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+}
+
+.botao-navegacao:hover, .botao-navegacao:focus {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+}
+
+body.alto-contraste .botao-navegacao {
+  color: #ffff00;
+  border-color: #ffff00;
+}
+
+/* CONTAINER PRINCIPAL */
+main {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+/* SEÇÕES E CARTÕES */
+section {
+  margin-bottom: 45px;
+}
+
+.titulo-secao {
+  font-size: 1.8rem;
+  color: var(--cor-primaria);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 3px solid var(--cor-borda);
+  padding-bottom: 8px;
+}
+
+body.alto-contraste .titulo-secao {
+  color: #ffff00;
+}
+
+.cartao {
+  background-color: var(--fundo-cartao);
+  border: 2px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.cartao h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: var(--texto-principal);
+}
+
+/* BOTÕES GERAIS */
+.botao {
+  display: inline-block;
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  min-height: 50px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.botao-primario {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+}
+
+.botao-primario:hover, .botao-primario:focus {
+  background-color: var(--cor-primaria-hover);
+  outline: 3px solid var(--cor-destaque);
+}
+
+.botao-voz {
+  background-color: #059669;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.botao-voz:hover {
+  background-color: #047857;
+}
+
+/* GLOSSÁRIO */
+.grade-glossario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.item-glossario {
+  background-color: var(--fundo-cartao);
+  border: 2px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.termo-glossario {
+  font-weight: bold;
+  color: var(--cor-primaria);
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+  display: block;
+}
+
+body.alto-contraste .termo-glossario {
+  color: #ffff00;
+}
+
+/* DICAS POR CATEGORIA */
+.grade-categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 500px) {
+  .grade-categorias {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lista-dicas {
+  list-style: none;
+}
+
+.item-dica {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+  background-color: var(--fundo-cartao);
+  border: 2px solid var(--cor-borda);
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.icone-dica {
+  font-size: 2rem;
+  line-height: 1;
+  background-color: rgba(30, 64, 175, 0.1);
+  padding: 10px;
+  border-radius: 50%;
+}
+
+/* SIMULADOR DE GOLPES */
+.caixa-questionario {
+  background-color: var(--fundo-cartao);
+  border: 3px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.simulacao-mensagem {
+  background-color: #f1f5f9;
+  border-left: 6px solid var(--cor-destaque);
+  padding: 16px;
+  border-radius: 6px;
+  margin: 15px 0;
+  font-family: monospace;
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.botoes-questionario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.botao-perigo {
+  background-color: var(--cor-perigo);
+  color: #ffffff;
+}
+
+.botao-sucesso {
+  background-color: var(--cor-sucesso);
+  color: #ffffff;
+}
+
+.caixa-retorno {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 8px;
+  display: none;
+  font-weight: bold;
+}
+
+.caixa-retorno.exibir {
+  display: block;
+}
+
+.retorno-perigo {
+  background-color: var(--fundo-perigo);
+  color: var(--cor-perigo);
+  border: 2px solid var(--cor-perigo);
+}
+
+.retorno-sucesso {
+  background-color: var(--fundo-sucesso);
+  color: var(--cor-sucesso);
+  border: 2px solid var(--cor-sucesso);
+}
+
+/* PASSO A PASSO */
+.lista-passos {
+  list-style: none;
+  counter-reset: contador-passos;
+}
+
+.lista-passos li {
+  counter-increment: contador-passos;
+  position: relative;
+  padding-left: 60px;
+  margin-bottom: 20px;
+}
+
+.lista-passos li::before {
+  content: counter(contador-passos);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+body.alto-contraste .lista-passos li::before {
+  background-color: #ffff00;
+  color: #000000;
+}
+
+/* EMERGÊNCIA E CONTATOS */
+.grade-contatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.cartao-contato {
+  text-align: center;
+  background-color: var(--fundo-cartao);
+  border: 2px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.cartao-contato .numero {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--cor-primaria);
+  margin: 10px 0;
+  display: block;
+}
+
+/* RODAPÉ */
+footer {
+  text-align: center;
+  padding: 30px;
+  background-color: #0f172a;
+  color: #ffffff;
+  margin-top: 40px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 600px) {
+  .barra-acessibilidade {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .controles-acessibilidade {
+    justify-content: space-between;
+  }
+  .botoes-questionario {
+    flex-direction: column;
+  }
+  .botao {
+    width: 100%;
+  }
+}
